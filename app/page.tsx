@@ -21,8 +21,11 @@ export default function Home() {
           >
             I&apos;m a GP
           </Link>
-          <Link href="/admin" className="text-sm text-gray-600 underline hover:text-gray-900">
-            Admin monitoring
+          <Link
+            href="/admin"
+            className="block rounded-xl bg-[#191919] px-6 py-4 text-lg font-medium text-white hover:bg-black"
+          >
+            📊 Monitoring dashboard
           </Link>
         </div>
         <p className="text-xs text-gray-500">
