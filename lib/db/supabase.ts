@@ -1,0 +1,44 @@
+import { createClient } from '@supabase/supabase-js';
+
+// Browser + server safe client (uses the public anon key)
+export const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+);
+
+// Server-only client (API routes ONLY — never import into client components)
+export function supabaseAdmin() {
+  return createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    { auth: { persistSession: false } }
+  );
+}
+
+export type Urgency = 'routine' | 'soon' | 'urgent';
+export type Status = 'new' | 'in_review' | 'booked' | 'info_requested' | 'advised' | 'closed';
+
+export interface Submission {
+  id: string;
+  patient_id: string | null;
+  channel: 'voice' | 'text';
+  transcript: string | null;
+  detected_language: string | null;
+  audio_path: string | null;
+  ai_summary: string | null;
+  structured: {
+    symptoms?: string[];
+    duration?: string;
+    severity?: number;
+    medications?: string[];
+    allergies?: string[];
+  };
+  urgency: Urgency;
+  red_flag: boolean;
+  red_flag_reasons: string[];
+  follow_up_question: string | null;
+  sources: { title: string; url: string; excerpts?: string[] }[];
+  status: Status;
+  created_at: string;
+  updated_at: string;
+}
