@@ -17,7 +17,16 @@ import ResponseForm from './ResponseForm';
 
 type Extras = { media: (MediaItem & { url: string | null })[]; responses: GPResponse[]; appointments: Appointment[] };
 
-const EXTRA_LABELS: Record<string, string> = { medications_and_allergies: 'Medication and allergies' };
+const EXTRA_LABELS: Record<string, string> = {
+  medications_and_allergies: 'Medication and allergies',
+  follow_up_answers: 'Follow-up answers',
+  started: 'When it started',
+  change: 'Better or worse',
+  severity: 'Severity (1–10)',
+  tried: 'Tried so far',
+  worries: 'Worries / wants',
+  main_problem: 'Main problem',
+};
 
 export default function CaseDetail({
   submission: s,
@@ -89,7 +98,7 @@ export default function CaseDetail({
             {REQUEST_LABEL[s.request_type]}
           </span>
           <span className="rounded-full bg-white px-2 py-0.5 text-xs text-gray-700 ring-1 ring-gray-200">
-            {s.channel === 'voice' ? '🎙 Spoken' : s.channel === 'mixed' ? '🎙 Spoken + typed' : '⌨ Typed'}
+            {(s.structured as { source?: string })?.source === 'elevenlabs_voice_nurse' ? '📞 AI nurse call' : s.channel === 'voice' ? '🎙 Spoken' : s.channel === 'mixed' ? '🎙 Spoken + typed' : '⌨ Typed'}
           </span>
         </div>
       </header>

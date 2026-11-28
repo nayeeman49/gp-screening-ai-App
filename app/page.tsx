@@ -16,6 +16,12 @@ export default function Home() {
             I&apos;m a patient
           </Link>
           <Link
+            href="/patient/voice"
+            className="block rounded-xl bg-brand-dark px-6 py-4 text-lg font-medium text-white hover:opacity-90"
+          >
+            📞 Talk to the AI nurse
+          </Link>
+          <Link
             href="/gp"
             className="block rounded-xl border border-gray-300 px-6 py-4 text-lg font-medium text-gray-800 hover:bg-gray-50"
           >
