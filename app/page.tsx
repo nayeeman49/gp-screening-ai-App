@@ -21,6 +21,9 @@ export default function Home() {
           >
             I&apos;m a GP
           </Link>
+          <Link href="/admin" className="text-sm text-gray-600 underline hover:text-gray-900">
+            Admin monitoring
+          </Link>
         </div>
         <p className="text-xs text-gray-500">
           In an emergency call 999. For urgent advice call NHS 111.
