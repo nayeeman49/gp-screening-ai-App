@@ -4,6 +4,11 @@ const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 
 /** False until the team adds Supabase keys to .env.local — UI falls back to demo mode. */
+export const missingSupabaseVars = [
+  !SUPABASE_URL && 'SUPABASE_URL',
+  !SUPABASE_ANON_KEY && 'SUPABASE_ANON_KEY',
+].filter(Boolean) as string[];
+export const BUILD_COMMIT = process.env.BUILD_COMMIT ?? 'local';
 export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
 // Browser + server safe client (uses the public anon key)

@@ -13,6 +13,7 @@ import {
   type SubmissionWithPatient,
 } from '@/lib/db/queries';
 import { useNow } from '@/components/useNow';
+import SupabaseWarning from '@/components/SupabaseWarning';
 import { RedFlagBadge, StatusBadge, UrgencyBadge, timeAgo } from './badges';
 import CaseDetail from './CaseDetail';
 
@@ -114,9 +115,7 @@ export default function GPDashboard() {
         </div>
 
         {!isSupabaseConfigured && (
-          <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">
-            Supabase isn&apos;t configured. Add the env vars from <code>.env.example</code> to see the live queue.
-          </p>
+          <SupabaseWarning />
         )}
         {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Couldn&apos;t load the queue: {error}</p>}
         {loading && <p className="p-3 text-sm text-gray-500">Loading queue…</p>}
