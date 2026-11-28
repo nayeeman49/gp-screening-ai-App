@@ -1,5 +1,9 @@
 # Database brief: GP Screening AI
 
+> **Status: LIVE.** Supabase project `gp-screening-ai` (ref `zivtbtehilihselthzfx`, London) has been created and
+> `schema.sql` + `seed.sql` are already applied. Ask Nayeem to invite you to the Supabase org, then skip to Step 3
+> to get the keys. Steps 1–2 are only needed to recreate the database somewhere else.
+
 **Owner:** you (database + data layer)
 **Goal:** a working Supabase database the patient app writes to and the GP dashboard reads from, live.
 **Deadline:** schema + seed data live by **12:30** (it blocks everyone else).
