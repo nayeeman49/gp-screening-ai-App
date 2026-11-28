@@ -36,8 +36,8 @@ If the realtime lines error with "already member of publication", that's fine. I
 Supabase dashboard: **Project Settings -> API**. Send the team, via private chat, a `.env.local` like:
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...
+SUPABASE_URL=https://xxxx.supabase.co
+SUPABASE_ANON_KEY=eyJ...
 SUPABASE_SERVICE_ROLE_KEY=eyJ...   # server only, never use in browser code
 ```
 
